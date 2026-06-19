@@ -1,8 +1,15 @@
 package main
 
-import "github.com/gin-gonic/gin"
+import (
+	"employee-management-api/config"
+
+	"github.com/gin-gonic/gin"
+)
 
 func main() {
+
+	config.ConnectDatabase()
+
 	router := gin.Default()
 
 	router.GET("/", func(c *gin.Context) {
