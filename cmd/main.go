@@ -2,6 +2,7 @@ package main
 
 import (
 	"employee-management-api/config"
+	"employee-management-api/migrations"
 
 	"github.com/gin-gonic/gin"
 )
@@ -9,6 +10,8 @@ import (
 func main() {
 
 	config.ConnectDatabase()
+
+	migrations.Migrate()
 
 	router := gin.Default()
 
