@@ -41,4 +41,16 @@ func SetupRoutes(router *gin.Engine) {
 		},
 	)
 
+	router.GET(
+		"/admin",
+		middleware.AuthMiddleware(),
+		middleware.RoleMiddleware("admin"),
+		func(c *gin.Context) {
+			c.JSON(200, gin.H{
+				"success": true,
+				"message": "Welcome Admin",
+			})
+		},
+	)
+
 }
