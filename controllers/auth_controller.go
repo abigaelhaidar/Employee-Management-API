@@ -5,6 +5,7 @@ import (
 
 	"employee-management-api/dto"
 	"employee-management-api/services"
+	"employee-management-api/utils"
 
 	"github.com/gin-gonic/gin"
 )
@@ -19,11 +20,14 @@ func NewAuthController(service services.UserService) *AuthController {
 	}
 }
 
+// =======================
+// REGISTER
+// =======================
+
 func (a *AuthController) Register(c *gin.Context) {
 
 	var req dto.RegisterRequest
 
-	// Bind JSON
 	if err := c.ShouldBindJSON(&req); err != nil {
 
 		c.JSON(http.StatusBadRequest, gin.H{
@@ -60,6 +64,9 @@ func (a *AuthController) Register(c *gin.Context) {
 	})
 }
 
+// =======================
+// LOGIN
+// =======================
 
 func (a *AuthController) Login(c *gin.Context) {
 
@@ -87,11 +94,28 @@ func (a *AuthController) Login(c *gin.Context) {
 		return
 	}
 
+	token, err := utils.GenerateToken(
+		uint64(user.ID),
+		user.Email,
+		user.Role,
+	)
+
+	if err != nil {
+
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"success": false,
+			"message": "Failed to generate token",
+		})
+
+		return
+	}
+
 	response := dto.AuthResponse{
 		ID:       user.ID,
 		Username: user.Username,
 		Email:    user.Email,
 		Role:     user.Role,
+		Token:    token,
 	}
 
 	c.JSON(http.StatusOK, gin.H{
