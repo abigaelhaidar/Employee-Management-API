@@ -7,4 +7,6 @@ import (
 
 type UserService interface {
 	Register(req dto.RegisterRequest) (*models.User, error)
+
+	Login(req dto.LoginRequest) (*models.User, error)
 }

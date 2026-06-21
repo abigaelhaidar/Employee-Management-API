@@ -56,3 +56,24 @@ func (s *userService) Register(req dto.RegisterRequest) (*models.User, error) {
 
 	return &user, nil
 }
+
+
+func (s *userService) Login(req dto.LoginRequest) (*models.User, error) {
+
+	user, err := s.userRepo.FindByEmail(req.Email)
+
+	if err != nil {
+		return nil, errors.New("email or password is incorrect")
+	}
+
+	err = bcrypt.CompareHashAndPassword(
+		[]byte(user.Password),
+		[]byte(req.Password),
+	)
+
+	if err != nil {
+		return nil, errors.New("email or password is incorrect")
+	}
+
+	return user, nil
+}
