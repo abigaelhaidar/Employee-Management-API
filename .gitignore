@@ -1,16 +1,6 @@
 # Environment
 .env
 
-# Build
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
-
-# Test
-*.test
-
 # Output
 /bin/
 /dist/
